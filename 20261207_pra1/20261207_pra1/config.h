@@ -23,4 +23,19 @@ namespace Config
 	constexpr int SUIT_COUNT = 4;
 	constexpr int CARD_COUNT_PER_SUIT = 13;
 	constexpr int SECK_SIZE = SUIT_COUNT * CARD_COUNT_PER_SUIT;
+
+	//マークの設定
+	inline constexpr std::array<const char*, SUIT_COUNT> SUIT_NAME = { "ハート", "ダイヤ", "クラブ", "スペード" };
+
+	//ゲームの設定
+	constexpr int INITTAL_HAND_COUNT = 2;
+	constexpr int BLACKJACK_POINT = 21;
+
+	//ディーラーのカードを引く条件
+	constexpr int DEALER_DRAW_LIMIT = 16;
+
+	//プレイヤーの入力
+	constexpr int CHOICE_HIT = 1;
+	constexpr int CHOICE_STAND = 0;
+
 }
