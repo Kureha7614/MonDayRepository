@@ -14,6 +14,9 @@ private:
 	void DealerTurn();
 	void Juge();
 public:
+	bool PlayerWin = false;
+	bool DelaerWin = false;
+	bool Draw = false;
 	void StartGame();
 };
 

@@ -102,22 +102,27 @@ void Game_Card::Juge()
 	if (playerTotal > Config_Card::BLACKJACK_POINT)
 	{
 		std::cout << "プレイヤーがバーストしました。ディーラーの勝利です。" << std::endl;
+		DelaerWin = true;
 	}
 	else if (dealerTotal > Config_Card::BLACKJACK_POINT)
 	{
 		std::cout << "ディーラーがバーストしました。プレイヤーの勝利です。" << std::endl;
+		PlayerWin = true;
 	}
 	else if (playerTotal > dealerTotal)
 	{
 		std::cout << "プレイヤーの勝利です。" << std::endl;
+		PlayerWin = true;
 	}
 	else if (playerTotal < dealerTotal)
 	{
 		std::cout << "ディーラーの勝利です。" << std::endl;
+		DelaerWin = true;
 	}
 	else
 	{
 		std::cout << "引き分けです。" << std::endl;
+		Draw = true;
 	}
 }
 
