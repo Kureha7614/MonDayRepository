@@ -20,7 +20,7 @@ void Deck::CreateDeck()
 
             if (rank ==Config_Card::ACE_RANK)
             {
-                name += "„ÅÆA";
+                name += "ÇÃA";
                 point = Config_Card::ACE_POINT_ONE;
 				isAce = true;
             }
@@ -29,23 +29,23 @@ void Deck::CreateDeck()
 
                 if (rank == Config_Card::JACK_RANK)
                 {
-                    name += "„ÅÆJ";
+                    name += "ÇÃJ";
                 }
                 else if (rank == Config_Card::QUEEN_RANK)
                 {
-                    name += "„ÅÆQ";
+                    name += "ÇÃQ";
                 }
                 else if (rank == Config_Card::KING_RANK)
                 {
-                    name += "„ÅÆK";
+                    name += "ÇÃK";
                 }
                 point = Config_Card::FACE_CARD_POINT;
             }
             else
             {
-                name += "„ÅÆ" + std::to_string(rank);
+                name += "ÇÃ" + std::to_string(rank);
             }
-			cards.push_back(std::make_unique<Card>(name, point));
+			cards.push_back(std::make_unique<Card>(name, point, isAce));
 		}
 	}
 

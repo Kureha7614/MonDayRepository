@@ -3,12 +3,12 @@
 
 Card::Card(const std::string& name, int point, bool isAce) :name(name),point(point),isAce(isAce)
 {
-	std::cout << "Card繧ｯ繝ｩ繧ｹ縺ｮ繧ｳ繝ｳ繧ｹ繝医Λ繧ｯ繧ｿ縺悟他縺ｰ繧後∪縺励◆" << std::endl;	
+	std::cout << "Cardクラスのコンストラクタが呼ばれました" << std::endl;
 }
 
 Card::~Card()
 {
-	std::cout << "Card繧ｯ繝ｩ繧ｹ縺ｮ繝�繧ｹ繝医Λ繧ｯ繧ｿ縺悟他縺ｰ繧後∪縺励◆" << std::endl;	
+	std::cout << "Cardクラスのデストラクタが呼ばれました" << std::endl;
 }
 
 void Card::Display() const

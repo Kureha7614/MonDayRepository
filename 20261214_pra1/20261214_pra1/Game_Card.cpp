@@ -31,8 +31,8 @@ void Game_Card::PlayerTurn()
 			return;
 		}
 
-		std::cout << "ã‚«ãƒ¼ãƒ‰ã‚’å¼•ãã¾ã™ã‹ï¼Ÿ(1:å¼•ã, 0:å¼•ã‹ãªã„): ";
-		std::cout << "å…¥åŠ›:";
+		std::cout << "ƒJ[ƒh‚ðˆø‚«‚Ü‚·‚©H(1:ˆø‚­, 0:ˆø‚©‚È‚¢): ";
+		std::cout << "“ü—Í:";
 		int choice;
 		std::cin >> choice;
 
@@ -40,7 +40,7 @@ void Game_Card::PlayerTurn()
 		{
 			std::cin.clear();
 			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-			std::cout << "ç„¡åŠ¹ãªå…¥åŠ›ã§ã™ã€‚" << std::endl;
+			std::cout << "–³Œø‚È“ü—Í‚Å‚·B" << std::endl;
 			continue;
 		}
 
@@ -50,7 +50,7 @@ void Game_Card::PlayerTurn()
 
 			if (card == nullptr)
 			{
-				std::cout << "å±±æœ­ãŒç©ºã§ã™ã€‚" << std::endl;
+				std::cout << "ŽRŽD‚ª‹ó‚Å‚·B" << std::endl;
 				return;
 			}
 			player.AddCard(std::move(card));
@@ -58,13 +58,13 @@ void Game_Card::PlayerTurn()
 		}
 		else if (choice==Config_Card::CHOICE_STAND)
 		{
-			std::cout << "ã‚«ãƒ¼ãƒ‰ã‚’å¼•ãã“ã¨ã‚’ã‚„ã‚ã¾ã™ã€‚\n";
+			std::cout << "ƒJ[ƒh‚ðˆø‚­‚±‚Æ‚ð‚â‚ß‚Ü‚·B\n";
 			return;
 		}
 
 		else
 		{
-			std::cout << "æ•°å­—ã®å…¥åŠ›ã«èª¤ã‚ŠãŒã‚ã‚Šã¾ã™ã€‚\n" ;	
+			std::cout << "”Žš‚Ì“ü—Í‚ÉŒë‚è‚ª‚ ‚è‚Ü‚·B\n" ;	
 		}
 
 	}
@@ -72,7 +72,7 @@ void Game_Card::PlayerTurn()
 
 void Game_Card::DealerTurn()
 {
-	std::cout << "ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ã®ã‚¿ãƒ¼ãƒ³ã§ã™ã€‚" << std::endl;
+	std::cout << "ƒfƒB[ƒ‰[‚Ìƒ^[ƒ“‚Å‚·B" << std::endl;
 
 	while (dealer.ShouldDrawCard())
 	{
@@ -80,11 +80,11 @@ void Game_Card::DealerTurn()
 
 		if (card == nullptr)
 		{
-			std::cout << "å±±æœ­ãŒç©ºã§ã™ã€‚" << std::endl;
+			std::cout << "ŽRŽD‚ª‹ó‚Å‚·B" << std::endl;
 			return;
 		}
 		dealer.AddCard(std::move(card));
-		std::cout << "ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ãŒã‚«ãƒ¼ãƒ‰ã‚’å¼•ãã¾ã—ãŸã€‚" << std::endl;
+		std::cout << "ƒfƒB[ƒ‰[‚ªƒJ[ƒh‚ðˆø‚«‚Ü‚µ‚½B" << std::endl;
 		dealer.DisplayCards();
 	}
 }
@@ -101,23 +101,23 @@ void Game_Card::Juge()
 
 	if (playerTotal > Config_Card::BLACKJACK_POINT)
 	{
-		std::cout << "ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒãƒãƒ¼ã‚¹ãƒˆã—ã¾ã—ãŸã€‚ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ã®å‹åˆ©ã§ã™ã€‚" << std::endl;
+		std::cout << "ƒvƒŒƒCƒ„[‚ªƒo[ƒXƒg‚µ‚Ü‚µ‚½BƒfƒB[ƒ‰[‚ÌŸ—˜‚Å‚·B" << std::endl;
 	}
 	else if (dealerTotal > Config_Card::BLACKJACK_POINT)
 	{
-		std::cout << "ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ãŒãƒãƒ¼ã‚¹ãƒˆã—ã¾ã—ãŸã€‚ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©ã§ã™ã€‚" << std::endl;
+		std::cout << "ƒfƒB[ƒ‰[‚ªƒo[ƒXƒg‚µ‚Ü‚µ‚½BƒvƒŒƒCƒ„[‚ÌŸ—˜‚Å‚·B" << std::endl;
 	}
 	else if (playerTotal > dealerTotal)
 	{
-		std::cout << "ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©ã§ã™ã€‚" << std::endl;
+		std::cout << "ƒvƒŒƒCƒ„[‚ÌŸ—˜‚Å‚·B" << std::endl;
 	}
 	else if (playerTotal < dealerTotal)
 	{
-		std::cout << "ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ã®å‹åˆ©ã§ã™ã€‚" << std::endl;
+		std::cout << "ƒfƒB[ƒ‰[‚ÌŸ—˜‚Å‚·B" << std::endl;
 	}
 	else
 	{
-		std::cout << "å¼•ãåˆ†ã‘ã§ã™ã€‚" << std::endl;
+		std::cout << "ˆø‚«•ª‚¯‚Å‚·B" << std::endl;
 	}
 }
 

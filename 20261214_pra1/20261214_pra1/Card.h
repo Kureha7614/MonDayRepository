@@ -5,8 +5,8 @@ class Card
 {
 private:
 	std::string name; 
-	int point; //ç‚¹æ•°
-	bool isAce; //ã‚¨ãƒ¼ã‚¹ã‹ã©ã†ã‹
+	int point; //“_”
+	bool isAce; //ƒG[ƒX‚©‚Ç‚¤‚©
 public:
 	Card(const std::string& name, int point, bool isAce);
 	~Card();

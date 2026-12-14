@@ -16,14 +16,14 @@ void Player_Card::AddCard(std::unique_ptr<Card> card)
 
 void Player_Card::DisplayCards() const
 {
-	std::cout << "繝励Ξ繧､繝､繝ｼ縺ｮ謇区惆:" << std::endl;
+	std::cout << "プレイヤーの手札:" << std::endl;
 
 	for (const auto& card : hands)
 	{
 		card->Display();
 	}
 
-	std::cout << "蜷郁ｨ育せ謨ｰ: " << GetTotalPoint() << std::endl;	
+	std::cout << "合計点数: " << GetTotalPoint() << std::endl;	
 }
 
 int Player_Card::GetTotalPoint() const
