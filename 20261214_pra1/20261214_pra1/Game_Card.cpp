@@ -1,6 +1,7 @@
 #include "Game_Card.h"
 #include "Config_Card.h"
 
+
 #include<iostream>
 #include<limits>
 
@@ -30,7 +31,7 @@ void Game_Card::PlayerTurn()
 			std::cout << "Burst" << std::endl;
 			return;
 		}
-
+		
 		std::cout << "カードを引きますか？(1:引く, 0:引かない): ";
 		std::cout << "入力:";
 		int choice;
@@ -98,47 +99,67 @@ void Game_Card::Juge()
 	dealer.DisplayCards();
 	std::cout << "\n";
 
+	if (playerTotal == Config_Card::BLACKJACK_POINT || dealerTotal == Config_Card::BLACKJACK_POINT)
+	{
+		if (playerTotal == Config_Card::BLACKJACK_POINT)
+		{
+			ChipResult::BlackJack;
+		}
+		else
+		{
+			ChipResult::Lose;
+		}
+	}
 
 	if (playerTotal > Config_Card::BLACKJACK_POINT)
 	{
 		std::cout << "プレイヤーがバーストしました。ディーラーの勝利です。" << std::endl;
-		DelaerWin = true;
+		ChipResult::Lose;
 	}
 	else if (dealerTotal > Config_Card::BLACKJACK_POINT)
 	{
 		std::cout << "ディーラーがバーストしました。プレイヤーの勝利です。" << std::endl;
-		PlayerWin = true;
+		ChipResult::Win;
+		
 	}
 	else if (playerTotal > dealerTotal)
 	{
 		std::cout << "プレイヤーの勝利です。" << std::endl;
-		PlayerWin = true;
+		ChipResult::Win;
+	
 	}
 	else if (playerTotal < dealerTotal)
 	{
 		std::cout << "ディーラーの勝利です。" << std::endl;
-		DelaerWin = true;
+		ChipResult::Lose;
 	}
+	
 	else
 	{
 		std::cout << "引き分けです。" << std::endl;
-		Draw = true;
+		ChipResult::Draw;
 	}
 }
 
 void Game_Card::StartGame()
 {
-	std::cout << "=============================\n";
-	std::cout << "=======BLACKJACK START=======\n" ;
-	std::cout << "=============================\n";
-
-
-	deck.CreateDeck();
-	InitializeGame();
-	PlayerTurn();
-	if (player.GetTotalPoint() <= Config_Card::BLACKJACK_POINT)
+	while (chip.ChipPossession())
 	{
-		DealerTurn();
+		std::cout << "=============================\n";
+		std::cout << "=======BLACKJACK START=======\n";
+		std::cout << "=============================\n";
+
+
+		deck.CreateDeck();
+		InitializeGame();
+		chip.ChipNow();
+		chip.ChipColl();
+		PlayerTurn();
+		if (player.GetTotalPoint() > Config_Card::BLACKJACK_POINT)
+		{
+			DealerTurn();
+		}
+		Juge();
+		chip.Jugement();
 	}
-	Juge();
 }

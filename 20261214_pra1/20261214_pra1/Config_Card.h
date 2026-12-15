@@ -45,7 +45,6 @@ namespace Config_Card
 	//É`ÉbÉvÇÃê›íË
 	const int INITIAL_ChIP = 20;
 	const int BET_MIN = 1;
-	const int BET_MAX = 20;
 	const float BET_MULTIPLIER_WIN = 2.0f;
 	const float BET_MULTIPLIER_BLACKJACK = 2.5f;
 	const float BET_MULTIPLIER_LOSE = 0.0f;
